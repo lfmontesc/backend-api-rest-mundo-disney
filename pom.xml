@@ -5,7 +5,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Parent de Spring Boot -->
+    <!-- Spring Boot Parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -20,19 +20,19 @@
     <description>API REST para gestión de personajes, películas y géneros</description>
 
     <properties>
-        <!-- Versión de Java -->
+        <!-- Java Version -->
         <java.version>17</java.version>
 
-        <!-- Dependencias -->
+        <!-- dependencies version management -->
         <mapstruct.version>1.5.5.Final</mapstruct.version>
-        <lombok.version>1.18.38</lombok.version>
         <springdoc.version>2.3.0</springdoc.version>
+        <lombok.version>1.18.38</lombok.version>
     </properties>
 
-    <dependencies>
-        <!-- Dependencias Spring Boot -->
-      
 
+    <dependencies>
+        <!-- Spring Boot Dependencies -->
+      
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -55,7 +55,7 @@
             <version>${springdoc.version}</version>
         </dependency>
 
-        <!-- Conector MySQL -->
+        <!-- MySQL connector -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
@@ -67,7 +67,7 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
-            <scope>provided</scope> <!-- Mejor que optional -->
+            <scope>provided</scope>
         </dependency>
 
         <!-- MapStruct -->
@@ -75,6 +75,14 @@
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
             <version>${mapstruct.version}</version>
+        </dependency>
+
+        <!-- Procesador de MapStruct -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct-processor</artifactId>
+            <version>${mapstruct.version}</version>
+            <scope>provided</scope>
         </dependency>
 
         <!-- Testing -->
@@ -99,8 +107,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.11.0</version>
                 <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
+                    <release>${java.version}</release> 
                     <annotationProcessorPaths>
                         <!-- Procesador de Lombok -->
                         <path>
@@ -119,5 +126,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>
